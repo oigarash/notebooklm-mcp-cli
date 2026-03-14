@@ -181,6 +181,7 @@ def create_artifact(
     # Video
     video_format: str = "explainer",
     visual_style: str = "auto_select",
+    style_description: str = "",
     # Infographic
     orientation: str = "landscape",
     detail_level: str = "standard",
@@ -225,6 +226,7 @@ def create_artifact(
             client, notebook_id, artifact_type, resolved_ids,
             audio_format=audio_format, audio_length=audio_length,
             video_format=video_format, visual_style=visual_style,
+            style_description=style_description,
             orientation=orientation, detail_level=detail_level,
             infographic_style=infographic_style,
             slide_format=slide_format, slide_length=slide_length,
@@ -276,6 +278,7 @@ def _dispatch_create(
             notebook_id, source_ids=source_ids,
             format_code=format_code, visual_style_code=style_code,
             language=kwargs["language"], focus_prompt=kwargs["focus_prompt"],
+            style_description=kwargs.get("style_description", ""),
         )
 
     elif artifact_type == "infographic":

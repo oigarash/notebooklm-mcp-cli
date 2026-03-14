@@ -127,7 +127,8 @@ def create_audio_verb(
 def create_video_verb(
     notebook: str = typer.Argument(..., help="Notebook ID or alias"),
     format_opt: Optional[str] = typer.Option(None, "--format", "-f", help="Format: explainer, brief"),
-    style: Optional[str] = typer.Option(None, "--style", "-s", help="Visual style: auto_select, classic, whiteboard, kawaii, anime, watercolor, retro_print, heritage, paper_craft"),
+    style: Optional[str] = typer.Option(None, "--style", "-s", help="Visual style: auto_select, custom, classic, whiteboard, kawaii, anime, watercolor, retro_print, heritage, paper_craft"),
+    style_description: Optional[str] = typer.Option(None, "--style-description", "--sd", help="Custom style description (used when --style custom)"),
     language: Optional[str] = typer.Option(None, "--language", help="BCP-47 language code"),
     focus: Optional[str] = typer.Option(None, "--focus", help="Optional focus topic"),
     source_ids: Optional[str] = typer.Option(None, "--source-ids", help="Comma-separated source IDs"),
@@ -139,6 +140,7 @@ def create_video_verb(
         notebook_id=notebook,
         format=format_opt or "explainer",
         style=style or "auto_select",
+        style_description=style_description or "",
         language=language or "",
         focus=focus or "",
         source_ids=source_ids,

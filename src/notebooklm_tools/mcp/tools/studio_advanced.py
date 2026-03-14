@@ -22,7 +22,8 @@ def _get_studio_types() -> dict[str, Any]:
             "description": "Video Overview",
             "options": {
                 "video_format": ["explainer", "brief"],
-                "visual_style": ["auto_select", "classic", "whiteboard", "kawaii", "anime", "watercolor", "retro_print", "heritage", "paper_craft"],
+                "visual_style": ["auto_select", "custom", "classic", "whiteboard", "kawaii", "anime", "watercolor", "retro_print", "heritage", "paper_craft"],
+                "style_description": "Custom style description (used when visual_style=custom)",
                 "language": "BCP-47 code",
                 "focus_prompt": "Optional focus topic",
             },

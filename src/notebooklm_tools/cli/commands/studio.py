@@ -508,8 +508,9 @@ def create_video(
     format: str = typer.Option("explainer", "--format", "-f", help="Format: explainer, brief, cinematic"),
     style: str = typer.Option(
         "auto_select", "--style", "-s",
-        help="Visual style: auto_select, classic, whiteboard, kawaii, anime, watercolor, retro_print, heritage, paper_craft",
+        help="Visual style: auto_select, custom, classic, whiteboard, kawaii, anime, watercolor, retro_print, heritage, paper_craft",
     ),
+    style_description: str = typer.Option("", "--style-description", "--sd", help="Custom style description (used when --style custom)"),
     language: str = typer.Option("", "--language", help="BCP-47 language code (default: NOTEBOOKLM_HL or en)"),
     focus: str = typer.Option("", "--focus", help="Optional focus topic"),
     source_ids: Optional[str] = typer.Option(None, "--source-ids", help="Comma-separated source IDs"),
@@ -525,6 +526,7 @@ def create_video(
         profile=profile,
         source_ids=parse_source_ids(source_ids),
         video_format=format, visual_style=style,
+        style_description=style_description,
         language=language, focus_prompt=focus,
     )
 

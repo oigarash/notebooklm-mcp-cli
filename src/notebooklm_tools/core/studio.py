@@ -133,6 +133,7 @@ class StudioMixin(BaseClient):
         visual_style_code: int = 1,  # VIDEO_STYLE_AUTO_SELECT
         language: str = "en",
         focus_prompt: str = "",
+        style_description: str = "",
     ) -> dict | None:
         """Create a Video Overview for a notebook."""
         client = self._get_client()
@@ -159,7 +160,12 @@ class StudioMixin(BaseClient):
             format_code,
         ]
         if format_code != constants.VIDEO_FORMAT_CINEMATIC:
-            inner_options.append(visual_style_code)
+            # Custom style: set style_code to None, append description at index 6
+            if visual_style_code == constants.VIDEO_STYLE_CUSTOM and style_description:
+                inner_options.append(None)
+                inner_options.append(style_description)
+            else:
+                inner_options.append(visual_style_code)
 
         video_options = [None, None, inner_options]
 
